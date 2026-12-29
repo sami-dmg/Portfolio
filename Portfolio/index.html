@@ -49,7 +49,7 @@
       --coral: #FF4D15;
       --glass-bg: rgba(255, 255, 255, 0.68);
       --glass-bg-strong: rgba(255, 255, 255, 0.84);
-      --glass-nav: rgba(246, 243, 236, 0.82);
+      --glass-nav: rgba(246, 243, 236, 0.86);
       --glass-shadow: 0 12px 32px -12px rgba(17, 17, 17, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       --grid-line: rgba(17, 17, 17, 0.042);
       --pill-bg: rgba(255, 255, 255, 0.72);
@@ -68,8 +68,8 @@
       --border: rgba(245, 242, 235, 0.12);
       --coral: #FF4D15;
       --glass-bg: rgba(22, 22, 22, 0.66);
-      --glass-bg-strong: rgba(26, 26, 26, 0.82);
-      --glass-nav: rgba(10, 10, 10, 0.80);
+      --glass-bg-strong: rgba(26, 26, 26, 0.84);
+      --glass-nav: rgba(10, 10, 10, 0.84);
       --glass-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       --grid-line: rgba(245, 242, 235, 0.032);
       --pill-bg: rgba(245, 242, 235, 0.06);
@@ -78,6 +78,10 @@
       --hover-row: rgba(255, 77, 21, 0.07);
       --orb-1: rgba(255, 77, 21, 0.16);
       --orb-2: rgba(255, 107, 61, 0.11);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
     html {
@@ -91,12 +95,32 @@
       color: var(--text-main);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: clip;
+      width: 100%;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     section[id], main[id] {
       scroll-margin-top: 84px;
     }
+
+    /* Safe-area support for notched devices */
+    .safe-px {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      .safe-px {
+        padding-left: max(2rem, env(safe-area-inset-left));
+        padding-right: max(2rem, env(safe-area-inset-right));
+      }
+    }
+    .safe-pb {
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    }
+
+    /* Hide scrollbar utility for horizontal filter strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .ambient-bg {
       position: fixed;
@@ -139,7 +163,7 @@
       font-family: 'Syne', sans-serif;
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 0.94;
+      line-height: 0.96;
       text-transform: uppercase;
     }
 
@@ -189,7 +213,7 @@
 
     .tech-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
+      font-size: clamp(0.66rem, 0.72vw, 0.75rem);
       border: 1px solid var(--border);
       background: var(--pill-bg);
       color: var(--pill-text);
@@ -257,6 +281,18 @@
       will-change: transform;
     }
 
+    /* Mobile Drawer Animation */
+    #mobile-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #mobile-menu.open {
+      max-height: 420px;
+      opacity: 1;
+    }
+
     @keyframes heroFadeUp {
       0% { opacity: 0; transform: translate3d(0, 28px, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -310,7 +346,7 @@
 
     .reveal-left {
       opacity: 0;
-      transform: translate3d(-32px, 0, 0);
+      transform: translate3d(-28px, 0, 0);
       transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
@@ -318,7 +354,7 @@
 
     .reveal-right {
       opacity: 0;
-      transform: translate3d(32px, 0, 0);
+      transform: translate3d(28px, 0, 0);
       transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
@@ -465,15 +501,15 @@
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-50 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2 group min-w-0">
+    <div class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="flex items-center gap-2 group min-w-0 shrink">
         <span class="w-2.5 h-2.5 rounded-full bg-coral flex-shrink-0 group-hover:scale-125 transition-transform"></span>
-        <span class="font-display font-extrabold text-sm sm:text-base tracking-tight uppercase text-theme-main truncate">
+        <span class="font-display font-extrabold text-[13px] sm:text-base tracking-tight uppercase text-theme-main truncate">
           Abdullah Sami<span class="text-coral">.</span>
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 lg:gap-7 text-xs font-mono uppercase tracking-wider text-theme-muted">
+      <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-xs font-mono uppercase tracking-wider text-theme-muted shrink-0">
         <a href="#work" class="hover:text-coral transition-colors">Work</a>
         <a href="#stack" class="hover:text-coral transition-colors">Stack</a>
         <a href="#content" class="hover:text-coral transition-colors">AI & SEO</a>
@@ -481,18 +517,38 @@
         <a href="#contact" class="hover:text-coral transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2 flex-shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
         <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle Light or Dark Mode"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-theme glass-card-strong text-[11px] font-mono uppercase tracking-wider text-theme-main hover:border-coral transition-colors cursor-pointer">
+          class="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-full border border-theme glass-card-strong text-[11px] font-mono uppercase tracking-wider text-theme-main hover:border-coral transition-colors cursor-pointer">
           <i id="theme-icon" class="fa-solid fa-sun text-coral text-xs"></i>
           <span id="theme-label" class="hidden sm:inline">Light</span>
         </button>
 
-        <a href="assets/Resume.pdf" download class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-theme glass-card-strong hover:border-coral text-[11px] font-mono uppercase tracking-wider text-theme-main hover:text-coral transition-colors">
+        <a href="assets/Resume.pdf" download class="hidden sm:inline-flex items-center gap-2 h-9 px-3.5 rounded-full border border-theme glass-card-strong hover:border-coral text-[11px] font-mono uppercase tracking-wider text-theme-main hover:text-coral transition-colors">
           <i class="fa-solid fa-download text-[10px]"></i> Resume
         </a>
-        <a href="#contact" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-[11px] font-mono uppercase tracking-wider transition-colors">
+        <a href="#contact" class="inline-flex items-center justify-center h-9 px-3 sm:px-4 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-[10px] sm:text-[11px] font-mono uppercase tracking-wider transition-colors whitespace-nowrap">
           Let's Talk
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="menu-toggle" type="button" onclick="toggleMobileMenu()" aria-label="Open navigation menu" aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-theme glass-card-strong text-theme-main hover:border-coral transition-colors cursor-pointer">
+          <i id="menu-icon" class="fa-solid fa-bars text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden border-t border-theme/60">
+      <div class="safe-px py-4 flex flex-col gap-1 font-mono text-xs uppercase tracking-wider">
+        <a href="#work" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-theme-main hover:bg-coral/15 hover:text-coral transition-colors">01. Work</a>
+        <a href="#stack" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-theme-main hover:bg-coral/15 hover:text-coral transition-colors">02. Stack</a>
+        <a href="#content" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-theme-main hover:bg-coral/15 hover:text-coral transition-colors">03. AI & SEO</a>
+        <a href="#education" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-theme-main hover:bg-coral/15 hover:text-coral transition-colors">04. Education</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl text-theme-main hover:bg-coral/15 hover:text-coral transition-colors">05. Contact</a>
+        <a href="assets/Resume.pdf" download onclick="closeMobileMenu()" class="sm:hidden mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-coral/40 text-coral hover:bg-coral hover:text-black transition-colors font-bold">
+          <i class="fa-solid fa-download text-[10px]"></i> Download Resume
         </a>
       </div>
     </div>
@@ -501,17 +557,17 @@
   <main id="top" class="relative z-10">
 
     <!-- ==================== HERO SECTION ==================== -->
-    <section class="relative max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
-      <div class="hero-anim-1 flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass-card font-mono text-[11px] uppercase tracking-widest text-theme-main">
+    <section class="relative max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
+      <div class="hero-anim-1 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 mb-7 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full glass-card font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-theme-main">
           <span class="relative flex h-2 w-2 flex-shrink-0">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
-          Open to Remote Internships & Junior Roles
+          <span>Open to Remote Roles</span>
         </div>
-        <div class="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-theme-muted px-3.5 py-1.5 rounded-full glass-card">
-          <span>GMT+6 (BST) • Async Ready</span>
+        <div class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-theme-muted px-3 sm:px-3.5 py-1.5 rounded-full glass-card">
+          <span>GMT+6 (BST)</span>
           <span class="opacity-40">|</span>
           <span>CGPA <span class="text-coral font-bold">3.94</span></span>
         </div>
@@ -519,29 +575,29 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7 relative z-10 min-w-0">
-          <p class="hero-anim-2 font-serif italic text-2xl sm:text-3xl text-coral mb-3">
+          <p class="hero-anim-2 font-serif italic text-xl sm:text-3xl text-coral mb-2 sm:mb-3">
             Software Developer & AI Content Strategist
           </p>
-          <h1 class="hero-anim-title editorial-title text-theme-main mb-6 coral-glow" style="font-size: clamp(2.25rem, 5vw, 4.75rem);">
-            <span class="whitespace-nowrap">ABDULLAH</span><br />
-            <span class="text-coral whitespace-nowrap">SAMI.</span>
+          <h1 class="hero-anim-title editorial-title text-theme-main mb-5 sm:mb-6 coral-glow break-words" style="font-size: clamp(2.15rem, 6.2vw, 4.9rem);">
+            <span class="inline-block">ABDULLAH</span><br />
+            <span class="text-coral inline-block">SAMI.</span>
           </h1>
-          <p class="hero-anim-3 text-base sm:text-lg text-theme-body leading-relaxed max-w-2xl mb-8 font-normal">
+          <p class="hero-anim-3 text-sm sm:text-base lg:text-lg text-theme-body leading-relaxed max-w-2xl mb-7 sm:mb-8 font-normal">
             CSE student at NUBTK (<strong class="text-theme-main">3.94 CGPA</strong>) focused on shipping clean Android apps, algorithmic web utilities, and AI-integrated interfaces. I also pair technical literacy with <strong class="text-theme-main">SEO Content Strategy</strong> to translate complex software into clear, search-ready writing.
           </p>
 
-          <div class="hero-anim-4 flex flex-wrap items-center gap-3 mb-10">
-            <a href="#work" class="btn-anim inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-sm transition-colors shadow-[0_0_24px_rgba(255,77,21,0.28)]">
+          <div class="hero-anim-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-8 sm:mb-10">
+            <a href="#work" class="btn-anim inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-sm transition-colors shadow-[0_0_24px_rgba(255,77,21,0.28)]">
               <span>Explore Selected Work</span>
               <i class="fa-solid fa-arrow-down-right"></i>
             </a>
-            <a href="#content" class="btn-anim inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full glass-card hover:border-coral text-theme-main hover:text-coral font-semibold text-sm transition-colors">
+            <a href="#content" class="btn-anim inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full glass-card hover:border-coral text-theme-main hover:text-coral font-semibold text-sm transition-colors">
               <i class="fa-solid fa-pen-nib"></i>
               <span>SEO & AI Case Notes</span>
             </a>
           </div>
 
-          <div class="hero-anim-5 flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 border-t border-theme">
+          <div class="hero-anim-5 flex flex-wrap items-center gap-x-4 gap-y-2.5 pt-5 sm:pt-6 border-t border-theme">
             <a href="https://github.com/sami-dmg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-theme-muted hover:text-coral transition-colors">
               <i class="fa-brands fa-github text-base text-theme-main"></i> github.com/sami-dmg
             </a>
@@ -556,9 +612,9 @@
           </div>
         </div>
 
-        <div class="hero-anim-portrait lg:col-span-5 relative flex justify-center lg:justify-end min-w-0">
-          <div class="relative w-full max-w-[360px] sm:max-w-[390px]">
-            <div class="frame-breathe absolute -inset-2.5 sm:-inset-3 rounded-3xl border border-coral/35 rotate-2 pointer-events-none"></div>
+        <div class="hero-anim-portrait lg:col-span-5 relative flex flex-col items-center lg:items-end min-w-0">
+          <div class="relative w-full max-w-[310px] sm:max-w-[370px] lg:max-w-[400px]">
+            <div class="frame-breathe absolute -inset-2 sm:-inset-3 rounded-3xl border border-coral/35 rotate-2 pointer-events-none"></div>
             <div class="photo-frame hero-photo-frame relative rounded-2xl overflow-hidden glass-card shadow-2xl aspect-[4/4.4]">
               <span class="viewfinder-corner vf-tl" aria-hidden="true"></span>
               <span class="viewfinder-corner vf-tr" aria-hidden="true"></span>
@@ -569,17 +625,18 @@
                 class="photo-shutter-img w-full h-full object-cover object-top"
                 onerror="this.src='https://ui-avatars.com/api/?name=Abdullah+Sami&background=FF4D15&color=0A0A0A&bold=true&size=500'" />
               <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
-              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-widest text-coral">NUBTK • Khulna</p>
-                  <p class="font-bold text-sm text-white">B.Sc. in CSE (Ongoing)</p>
+              <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4 flex items-end justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] uppercase tracking-widest text-coral truncate">NUBTK • Khulna</p>
+                  <p class="font-bold text-xs sm:text-sm text-white truncate">B.Sc. in CSE (Ongoing)</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-coral text-black font-mono text-[11px] font-bold flex-shrink-0">
+                <span class="px-2 sm:px-2.5 py-1 rounded-md bg-coral text-black font-mono text-[10px] sm:text-[11px] font-bold flex-shrink-0">
                   3.94 CGPA
                 </span>
               </div>
             </div>
 
+            <!-- Floating desktop tags -->
             <div class="floating-tag float-left hidden xl:block absolute -left-10 top-8 px-4 py-2.5 rounded-xl -rotate-3">
               <p class="font-mono text-[10px] uppercase text-coral font-bold">08 Projects</p>
               <p class="text-xs font-semibold text-theme-main">4 Android • 4 Web</p>
@@ -589,14 +646,26 @@
               <p class="font-mono text-[10px] uppercase text-coral font-bold">Remote Ready</p>
               <p class="text-xs font-semibold text-theme-main">Dev + AI SEO</p>
             </div>
+
+            <!-- Mobile/Tablet summary chips -->
+            <div class="xl:hidden grid grid-cols-2 gap-2.5 mt-4">
+              <div class="px-3.5 py-2.5 rounded-xl glass-card text-center">
+                <p class="font-mono text-[10px] uppercase text-coral font-bold">08 Projects</p>
+                <p class="text-xs font-semibold text-theme-main">4 Android • 4 Web</p>
+              </div>
+              <div class="px-3.5 py-2.5 rounded-xl glass-card text-center">
+                <p class="font-mono text-[10px] uppercase text-coral font-bold">Remote Ready</p>
+                <p class="text-xs font-semibold text-theme-main">Dev + AI SEO</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== CORAL MARQUEE STRIP ==================== -->
-    <div class="marquee-wrap border-y border-theme bg-coral text-black py-3.5 overflow-hidden">
-      <div class="marquee-track font-display font-extrabold text-sm sm:text-base uppercase tracking-wider flex items-center gap-10">
+    <div class="marquee-wrap border-y border-theme bg-coral text-black py-3 sm:py-3.5 overflow-hidden">
+      <div class="marquee-track font-display font-extrabold text-xs sm:text-base uppercase tracking-wider flex items-center gap-8 sm:gap-10">
         <span>ANDROID DEVELOPMENT</span><span>✦</span>
         <span>WEB SOLUTIONS</span><span>✦</span>
         <span>AI CONTENT CREATOR</span><span>✦</span>
@@ -613,18 +682,18 @@
     </div>
 
     <!-- ==================== SELECTED WORK SECTION ==================== -->
-    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
-      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+    <section id="work" class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px py-14 sm:py-24">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-9 sm:mb-14">
         <div class="min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.22em] text-coral mb-3">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-coral mb-2 sm:mb-3">
             // Selected Work (2024—2026)
           </p>
-          <h2 class="editorial-title text-3xl sm:text-5xl lg:text-6xl text-theme-main">
+          <h2 class="editorial-title text-theme-main" style="font-size: clamp(1.9rem, 5vw, 3.75rem);">
             WORK THAT <span class="text-coral">SHIPS.</span>
           </h2>
         </div>
 
-        <div class="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1.5 rounded-full glass-card self-start md:self-auto shrink-0 max-w-full overflow-x-auto">
+        <div class="inline-flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1.5 rounded-full glass-card self-start md:self-auto shrink-0 max-w-full overflow-x-auto no-scrollbar">
           <button onclick="filterProjects('all')" id="filter-all" class="filter-btn whitespace-nowrap shrink-0 px-3 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-mono uppercase tracking-wider font-bold bg-coral text-black transition-colors cursor-pointer">
             All (08)
           </button>
@@ -637,28 +706,28 @@
         </div>
       </div>
 
-      <div class="reveal glass-card rounded-3xl overflow-hidden">
+      <div class="reveal glass-card rounded-2xl sm:rounded-3xl overflow-hidden">
 
         <!-- 01: AI Chatbot -->
-        <article class="project-row web-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">01</div>
+        <article class="project-row web-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">01</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project5.jpg" alt="AI Chatbot" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=AI+Chatbot'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">AI Chatbot</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">AI Chatbot</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-theme text-theme-main">Web</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Featured</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-2">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-2">
                 Conversational web assistant powered by the Google Gemini API with clean message state handling and responsive chat UX.
               </p>
-              <p class="text-xs font-mono text-theme-muted mb-3">
+              <p class="text-[11px] sm:text-xs font-mono text-theme-muted mb-3">
                 <span class="text-coral font-semibold">Case Note:</span> Handled async API latency & error fallbacks gracefully to prevent broken chat threads.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -668,7 +737,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Google Gemini API</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/r9x5Pzicp4k" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -683,25 +752,25 @@
         </article>
 
         <!-- 02: Deadlock Detective -->
-        <article class="project-row web-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">02</div>
+        <article class="project-row web-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">02</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project8.jpg" alt="Deadlock Detective" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Deadlock+Detective'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Deadlock Detective</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Deadlock Detective</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-theme text-theme-main">Web</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">CS Fundamentals</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-2">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-2">
                 Operating Systems diagnostic utility implementing the Banker's Safety Algorithm to validate resource allocation states and detect deadlocks.
               </p>
-              <p class="text-xs font-mono text-theme-muted mb-3">
+              <p class="text-[11px] sm:text-xs font-mono text-theme-muted mb-3">
                 <span class="text-coral font-semibold">Case Note:</span> Built matrix validation checks and step-by-step safe sequence logging for clear debugging.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -711,7 +780,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Banker's Algorithm</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/TYF6oLGO6-g" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -726,24 +795,24 @@
         </article>
 
         <!-- 03: Real-time Chat App -->
-        <article class="project-row web-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">03</div>
+        <article class="project-row web-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">03</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project2.jpg" alt="Real-time Chat App" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Chat+App'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Real-time Chat App</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Real-time Chat App</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-theme text-theme-main">Web</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-2">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-2">
                 Instant messaging web app with Firebase Firestore real-time listeners and Google Auth token authorization pipelines.
               </p>
-              <p class="text-xs font-mono text-theme-muted mb-3">
+              <p class="text-[11px] sm:text-xs font-mono text-theme-muted mb-3">
                 <span class="text-coral font-semibold">Case Note:</span> Managed asynchronous message streams and user-scoped read/write rules cleanly.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -752,7 +821,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Google Auth</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/J0OKOwy0ruM" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -767,21 +836,21 @@
         </article>
 
         <!-- 04: Weather App -->
-        <article class="project-row android-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">04</div>
+        <article class="project-row android-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">04</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project1.jpg" alt="Weather App" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Weather+App'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Weather App</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Weather App</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-coral/15 text-coral border border-coral/30">Android</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-3">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-3">
                 Real-time location-based weather app featuring dynamic contextual backgrounds that adapt to atmospheric states using OpenWeather API.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -790,7 +859,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">OpenWeather API</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/wSr1C-zrKtc" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -805,21 +874,21 @@
         </article>
 
         <!-- 05: Study Planner -->
-        <article class="project-row android-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">05</div>
+        <article class="project-row android-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">05</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project6.jpg" alt="Study Planner" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Study+Planner'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Study Planner</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Study Planner</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-coral/15 text-coral border border-coral/30">Android</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-3">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-3">
                 Task execution, curriculum calendar planning, and productivity logger with persistent on-device time-management tracking objects.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -828,7 +897,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Material Design</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/2uSW-bWYZ6o?si=nPXy6qMxAnm7bdN-" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -843,21 +912,21 @@
         </article>
 
         <!-- 06: Shape Detection Game -->
-        <article class="project-row android-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">06</div>
+        <article class="project-row android-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">06</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project3.jpg" alt="Shape Detection Game" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Shape+Game'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Shape Detection Game</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Shape Detection Game</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-coral/15 text-coral border border-coral/30">Android</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-3">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-3">
                 Interactive game tracking screen coordinate algorithms and intersection vector paths for instant mathematical validation.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -867,7 +936,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Touch Events</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/rmcaBWu6WI8" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -882,21 +951,21 @@
         </article>
 
         <!-- 07: E-commerce UI -->
-        <article class="project-row web-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">07</div>
+        <article class="project-row web-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">07</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project4.jpg" alt="E-commerce UI" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=E-commerce+UI'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">E-commerce UI</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">E-commerce UI</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider border border-theme text-theme-main">Web</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-3">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-3">
                 Digital marketplace frontend handling multi-level arrays for real-time state mutations and cart persistence calculations.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -905,7 +974,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Vanilla JS (ES6+)</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/greNsn8uMYQ" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -920,21 +989,21 @@
         </article>
 
         <!-- 08: Simple Calculator -->
-        <article class="project-row android-proj py-7 sm:py-10 px-4 sm:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-1 text-3xl sm:text-5xl project-num">08</div>
+        <article class="project-row android-proj py-6 sm:py-9 px-4 sm:px-7 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
+            <div class="lg:col-span-1 text-2xl sm:text-4xl lg:text-5xl project-num">08</div>
             <div class="lg:col-span-2">
-              <div class="photo-frame w-full h-40 sm:h-44 lg:h-24 rounded-xl overflow-hidden border border-theme">
+              <div class="photo-frame w-full aspect-[16/9] sm:aspect-[16/8] lg:aspect-[4/3] rounded-xl overflow-hidden border border-theme">
                 <span class="shutter-blade" aria-hidden="true"></span>
                 <img src="assets/project7.jpg" alt="Simple Calculator" loading="lazy" decoding="async" class="photo-shutter-img w-full h-full object-cover" onerror="this.src='https://placehold.co/400x300/121212/FF4D15?text=Calculator'">
               </div>
             </div>
             <div class="lg:col-span-6 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <h3 class="text-xl sm:text-2xl font-display font-bold text-theme-main">Simple Calculator</h3>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <h3 class="text-lg sm:text-2xl font-display font-bold text-theme-main">Simple Calculator</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-coral/15 text-coral border border-coral/30">Android</span>
               </div>
-              <p class="text-sm text-theme-body leading-relaxed mb-3">
+              <p class="text-xs sm:text-sm text-theme-body leading-relaxed mb-3">
                 Arithmetic engine structured around clean linear UI layouts parsing user-triggered expression logic efficiently.
               </p>
               <div class="flex flex-wrap gap-1.5">
@@ -943,7 +1012,7 @@
                 <span class="tech-pill px-2.5 py-1 rounded-md">Expression Parsing</span>
               </div>
             </div>
-            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2">
+            <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2 pt-1 lg:pt-0">
               <a href="https://youtu.be/Z1rlFkg15yY" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full border border-theme hover:border-coral text-xs font-mono text-theme-main hover:text-coral transition-colors inline-flex items-center gap-1.5">
                 <i class="fa-brands fa-youtube"></i> Demo
               </a>
@@ -961,95 +1030,94 @@
     </section>
 
     <!-- ==================== STATS & TECH STACK SECTION ==================== -->
-    <section id="stack" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="reveal mb-10 sm:mb-14">
-          <p class="font-mono text-xs uppercase tracking-[0.22em] text-coral mb-3">
+    <section id="stack" class="py-14 sm:py-24">
+      <div class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px">
+        <div class="reveal mb-9 sm:mb-14">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-coral mb-2 sm:mb-3">
             // Capabilities & Metrics
           </p>
-          <h2 class="editorial-title text-3xl sm:text-5xl lg:text-6xl text-theme-main">
+          <h2 class="editorial-title text-theme-main" style="font-size: clamp(1.9rem, 5vw, 3.75rem);">
             BUILT FAST. <span class="text-coral">SHIPPED REAL.</span>
           </h2>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 mb-12 sm:mb-14">
-          <div class="reveal stat-card p-5 sm:p-6 rounded-2xl glass-card">
-            <p class="font-display font-extrabold text-3xl sm:text-5xl text-coral mb-1 counter" data-target="3.94" data-decimals="2">3.94</p>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-14">
+          <div class="reveal stat-card p-4 sm:p-6 rounded-2xl glass-card">
+            <p class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-coral mb-1 counter" data-target="3.94" data-decimals="2">3.94</p>
             <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-theme-muted">Current CGPA / 4.00</p>
           </div>
-          <div class="reveal stat-card p-5 sm:p-6 rounded-2xl glass-card" style="transition-delay: 80ms;">
-            <p class="font-display font-extrabold text-3xl sm:text-5xl text-theme-main mb-1 counter" data-target="8" data-pad="2">08</p>
+          <div class="reveal stat-card p-4 sm:p-6 rounded-2xl glass-card" style="transition-delay: 80ms;">
+            <p class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-theme-main mb-1 counter" data-target="8" data-pad="2">08</p>
             <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-theme-muted">Shipped Projects</p>
           </div>
-          <div class="reveal stat-card p-5 sm:p-6 rounded-2xl glass-card" style="transition-delay: 160ms;">
-            <p class="font-display font-extrabold text-3xl sm:text-5xl text-theme-main mb-1 counter" data-target="12" data-pad="2">12</p>
+          <div class="reveal stat-card p-4 sm:p-6 rounded-2xl glass-card" style="transition-delay: 160ms;">
+            <p class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-theme-main mb-1 counter" data-target="12" data-pad="2">12</p>
             <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-theme-muted">Core Technologies</p>
           </div>
-          <div class="reveal stat-card p-5 sm:p-6 rounded-2xl glass-card" style="transition-delay: 240ms;">
-            <p class="font-display font-extrabold text-3xl sm:text-5xl text-coral mb-1 counter" data-target="5.00" data-decimals="2">5.00</p>
+          <div class="reveal stat-card p-4 sm:p-6 rounded-2xl glass-card" style="transition-delay: 240ms;">
+            <p class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-coral mb-1 counter" data-target="5.00" data-decimals="2">5.00</p>
             <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-theme-muted">HSC & SSC Perfect GPA</p>
           </div>
         </div>
 
         <div class="reveal">
-          <h3 class="font-mono text-xs uppercase tracking-widest text-theme-muted mb-5">12 Core Technologies</h3>
-          <div class="flex flex-wrap gap-2.5 sm:gap-3">
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-java text-coral"></i> Java</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-code text-coral"></i> C++</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-diagram-project text-coral"></i> Data Structures & Algorithms (DSA)</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-android text-coral"></i> Android Studio (SDK)</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-fire text-coral"></i> Firebase</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-html5 text-coral"></i> HTML5</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-css3-alt text-coral"></i> CSS3 & Responsive Layouts</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-js text-coral"></i> JavaScript (ES6+)</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-brands fa-github text-coral"></i> Git & GitHub</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-network-wired text-coral"></i> API Integration</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-cubes text-coral"></i> OOP Concepts</span>
-            <span class="tech-pill px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm inline-flex items-center gap-2"><i class="fa-solid fa-database text-coral"></i> SQL & Database Management</span>
+          <h3 class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-theme-muted mb-4 sm:mb-5">12 Core Technologies</h3>
+          <div class="flex flex-wrap gap-2 sm:gap-3">
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-java text-coral"></i> Java</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-code text-coral"></i> C++</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-diagram-project text-coral"></i> Data Structures & Algorithms (DSA)</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-android text-coral"></i> Android Studio (SDK)</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-fire text-coral"></i> Firebase</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-html5 text-coral"></i> HTML5</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-css3-alt text-coral"></i> CSS3 & Responsive Layouts</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-js text-coral"></i> JavaScript (ES6+)</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-brands fa-github text-coral"></i> Git & GitHub</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-network-wired text-coral"></i> API Integration</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-cubes text-coral"></i> OOP Concepts</span>
+            <span class="tech-pill px-3 sm:px-4 py-2 sm:py-2.5 rounded-full inline-flex items-center gap-2"><i class="fa-solid fa-database text-coral"></i> SQL & Database Management</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== SEO CONTENT & AI VISUALS ==================== -->
-    <section id="content" class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <section id="content" class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px py-14 sm:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
         <div class="reveal-left lg:col-span-5 min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.22em] text-coral mb-3">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-coral mb-2 sm:mb-3">
             // Experience & Proof
           </p>
-          <h2 class="editorial-title text-3xl sm:text-5xl text-theme-main mb-5">
+          <h2 class="editorial-title text-theme-main mb-4 sm:mb-5" style="font-size: clamp(1.9rem, 4.5vw, 3.25rem);">
             AI CONTENT & <span class="text-coral">SEO.</span>
           </h2>
           <p class="text-sm sm:text-base text-theme-body leading-relaxed mb-6">
             Translating complex technical and software topics into clear, search-optimized, humanized content and custom AI-powered visuals.
           </p>
-          <a href="https://drive.google.com/drive/folders/1d7o7Nz_nyDa0Ewwno5zqPguzltbcEHIo" target="_blank" rel="noopener noreferrer" class="btn-anim inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-xs font-mono uppercase tracking-wider transition-colors">
+          <a href="https://drive.google.com/drive/folders/1d7o7Nz_nyDa0Ewwno5zqPguzltbcEHIo" target="_blank" rel="noopener noreferrer" class="btn-anim inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-coral hover:bg-coralLight text-black font-bold text-xs font-mono uppercase tracking-wider transition-colors w-full sm:w-auto">
             <i class="fa-brands fa-google-drive"></i>
             <span>Full Drive Portfolio</span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
           </a>
         </div>
 
-        <div class="reveal-right lg:col-span-7 space-y-5 min-w-0">
-          <div class="p-6 sm:p-8 rounded-2xl glass-card border-coral/35">
+        <div class="reveal-right lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
+          <div class="p-5 sm:p-8 rounded-2xl glass-card border-coral/35">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 class="text-lg sm:text-xl font-bold text-theme-main">
+              <h3 class="text-base sm:text-xl font-bold text-theme-main">
                 Freelance AI Content Creator & SEO Writer
               </h3>
-              <span class="px-3 py-1 rounded-full bg-coral/15 text-coral font-mono text-[11px] font-bold">
+              <span class="px-3 py-1 rounded-full bg-coral/15 text-coral font-mono text-[10px] sm:text-[11px] font-bold">
                 Self-Employed / Remote
               </span>
             </div>
-            <ul class="space-y-3 text-sm text-theme-body leading-relaxed list-disc list-inside">
+            <ul class="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-theme-body leading-relaxed list-disc list-inside">
               <li>Create search-engine-optimized (SEO) blog posts, articles, and website copy tailored to boost organic search visibility and reader engagement.</li>
               <li>Leverage AI workflows (ChatGPT, Claude, Gemini AI, and image generators) with thorough human editing to remove robotic phrasing and match brand voice.</li>
               <li>Translate complex technical and software topics into clear, accessible content for diverse digital audiences.</li>
             </ul>
           </div>
 
-          <!-- Skimmable Case-Study Proof Cards -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl glass-card border-theme hover:border-coral/40 transition-colors">
               <p class="font-mono text-[10px] uppercase tracking-wider text-coral font-bold mb-2">Sample Workflow 01</p>
@@ -1097,32 +1165,32 @@
     </section>
 
     <!-- ==================== EDUCATION & ENGINEERING NOTES ==================== -->
-    <section id="education" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-16 sm:pb-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <section id="education" class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px pt-4 pb-14 sm:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
         
-        <div class="reveal-left lg:col-span-7 p-6 sm:p-8 rounded-3xl glass-card min-w-0">
-          <p class="font-mono text-xs uppercase tracking-[0.22em] text-coral mb-3">// Academic Record</p>
-          <h2 class="editorial-title text-3xl sm:text-4xl text-theme-main mb-8">EDUCATION.</h2>
+        <div class="reveal-left lg:col-span-7 p-5 sm:p-8 rounded-2xl sm:rounded-3xl glass-card min-w-0">
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-coral mb-2 sm:mb-3">// Academic Record</p>
+          <h2 class="editorial-title text-theme-main mb-6 sm:mb-8" style="font-size: clamp(1.75rem, 4vw, 2.5rem);">EDUCATION.</h2>
 
           <div class="space-y-4">
-            <div class="p-5 rounded-2xl glass-card-strong border-coral/35">
+            <div class="p-4 sm:p-5 rounded-2xl glass-card-strong border-coral/35">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <h3 class="font-bold text-base text-theme-main">B.Sc. in CSE (Ongoing)</h3>
+                <h3 class="font-bold text-sm sm:text-base text-theme-main">B.Sc. in CSE (Ongoing)</h3>
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase bg-coral text-black font-bold">Current</span>
               </div>
-              <p class="text-sm text-theme-body mb-2">Northern University of Business and Technology, Khulna</p>
-              <p class="font-mono text-sm font-bold text-coral">Current CGPA: 3.94 / 4.00</p>
+              <p class="text-xs sm:text-sm text-theme-body mb-2">Northern University of Business and Technology, Khulna</p>
+              <p class="font-mono text-xs sm:text-sm font-bold text-coral">Current CGPA: 3.94 / 4.00</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-5 rounded-2xl glass-card-strong">
+              <div class="p-4 sm:p-5 rounded-2xl glass-card-strong">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <h3 class="font-bold text-sm text-theme-main">HSC (Science)</h3>
                   <span class="text-[10px] font-mono uppercase text-emerald-500 font-bold">Perfect</span>
                 </div>
                 <p class="font-mono text-xs text-theme-muted">Result: <strong class="text-theme-main">GPA 5.00 / 5.00</strong></p>
               </div>
-              <div class="p-5 rounded-2xl glass-card-strong">
+              <div class="p-4 sm:p-5 rounded-2xl glass-card-strong">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   <h3 class="font-bold text-sm text-theme-main">SSC (Science)</h3>
                   <span class="text-[10px] font-mono uppercase text-emerald-500 font-bold">Perfect</span>
@@ -1133,16 +1201,16 @@
           </div>
         </div>
 
-        <div class="reveal-right lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-coral text-black flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(255,77,21,0.45)] min-w-0">
+        <div class="reveal-right lg:col-span-5 p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-coral text-black flex flex-col justify-between shadow-[0_20px_50px_-15px_rgba(255,77,21,0.45)] min-w-0">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.2em] font-bold mb-4 opacity-80">
+            <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] font-bold mb-3 sm:mb-4 opacity-80">
               // Engineering Note
             </p>
-            <blockquote class="font-serif italic text-2xl sm:text-4xl leading-tight mb-6">
+            <blockquote class="font-serif italic text-2xl sm:text-3xl lg:text-4xl leading-tight mb-6">
               “Passionate about leveraging cutting-edge technology to deliver clean software and humanized AI content efficiently.”
             </blockquote>
           </div>
-          <div class="pt-6 border-t border-black/15 flex flex-wrap items-center justify-between gap-4">
+          <div class="pt-5 sm:pt-6 border-t border-black/15 flex flex-wrap items-center justify-between gap-4">
             <div>
               <p class="font-bold text-sm">Full Academic & Tech Resume</p>
               <p class="font-mono text-[11px] opacity-80">PDF Format • Ready to Download</p>
@@ -1157,24 +1225,24 @@
     </section>
 
     <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="border-t border-theme py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section id="contact" class="border-t border-theme py-14 sm:py-24">
+      <div class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-start">
           
           <div class="reveal-left lg:col-span-5 min-w-0">
-            <p class="font-mono text-xs uppercase tracking-[0.22em] text-coral mb-3">
+            <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-coral mb-2 sm:mb-3">
               // Direct Channels
             </p>
-            <h2 class="editorial-title leading-[0.98] text-theme-main mb-6" style="font-size: clamp(1.8rem, 3.1vw, 2.85rem);">
-              <span class="whitespace-nowrap">LET'S WORK</span><br /><span class="text-coral whitespace-nowrap">TOGETHER.</span>
+            <h2 class="editorial-title leading-[0.98] text-theme-main mb-5 sm:mb-6" style="font-size: clamp(1.85rem, 3.8vw, 2.95rem);">
+              <span>LET'S WORK</span><br /><span class="text-coral">TOGETHER.</span>
             </h2>
-            <p class="text-sm sm:text-base text-theme-body leading-relaxed mb-8">
+            <p class="text-sm sm:text-base text-theme-body leading-relaxed mb-7 sm:mb-8">
               Open for remote software engineering internships, Android/Web freelance builds, and AI content/SEO collaborations.
             </p>
 
             <div class="space-y-3">
-              <a href="tel:01973089438" class="contact-channel flex items-center justify-between gap-3 p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
-                <div class="flex items-center gap-3.5 min-w-0">
+              <a href="tel:01973089438" class="contact-channel flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <span class="w-10 h-10 rounded-xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone"></i></span>
                   <div class="min-w-0">
                     <p class="font-mono text-[10px] uppercase text-theme-muted">Direct Phone</p>
@@ -1184,19 +1252,19 @@
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted group-hover:text-coral flex-shrink-0"></i>
               </a>
 
-              <a href="mailto:abdullahsami90640@gmail.com" class="contact-channel flex items-center justify-between gap-3 p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
-                <div class="flex items-center gap-3.5 min-w-0">
+              <a href="mailto:abdullahsami90640@gmail.com" class="contact-channel flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <span class="w-10 h-10 rounded-xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope"></i></span>
                   <div class="min-w-0">
                     <p class="font-mono text-[10px] uppercase text-theme-muted">Email Me</p>
-                    <p class="font-bold text-sm text-theme-main truncate">abdullahsami90640@gmail.com</p>
+                    <p class="font-bold text-xs sm:text-sm text-theme-main break-all sm:truncate">abdullahsami90640@gmail.com</p>
                   </div>
                 </div>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted group-hover:text-coral flex-shrink-0"></i>
               </a>
 
-              <a href="https://www.linkedin.com/in/abdullah-sami-cse" target="_blank" rel="noopener noreferrer" class="contact-channel flex items-center justify-between gap-3 p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
-                <div class="flex items-center gap-3.5 min-w-0">
+              <a href="https://www.linkedin.com/in/abdullah-sami-cse" target="_blank" rel="noopener noreferrer" class="contact-channel flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <span class="w-10 h-10 rounded-xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-linkedin"></i></span>
                   <div class="min-w-0">
                     <p class="font-mono text-[10px] uppercase text-theme-muted">LinkedIn</p>
@@ -1206,8 +1274,8 @@
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted group-hover:text-coral flex-shrink-0"></i>
               </a>
 
-              <a href="https://github.com/sami-dmg" target="_blank" rel="noopener noreferrer" class="contact-channel flex items-center justify-between gap-3 p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
-                <div class="flex items-center gap-3.5 min-w-0">
+              <a href="https://github.com/sami-dmg" target="_blank" rel="noopener noreferrer" class="contact-channel flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl glass-card hover:border-coral transition-colors group">
+                <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <span class="w-10 h-10 rounded-xl bg-coral/15 text-coral flex items-center justify-center flex-shrink-0"><i class="fa-brands fa-github"></i></span>
                   <div class="min-w-0">
                     <p class="font-mono text-[10px] uppercase text-theme-muted">GitHub</p>
@@ -1220,28 +1288,28 @@
           </div>
 
           <div class="reveal-right lg:col-span-7 min-w-0">
-            <div class="p-6 sm:p-8 rounded-3xl glass-card">
-              <h3 class="text-xl font-bold text-theme-main mb-6">Want to Hire Me? Send a Message</h3>
-              <form id="contact-form" class="space-y-5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="p-5 sm:p-8 rounded-2xl sm:rounded-3xl glass-card">
+              <h3 class="text-lg sm:text-xl font-bold text-theme-main mb-5 sm:mb-6">Want to Hire Me? Send a Message</h3>
+              <form id="contact-form" class="space-y-4 sm:space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   <div>
                     <label class="block font-mono text-[11px] uppercase tracking-wider text-theme-muted mb-2">Full Name</label>
                     <input type="text" name="name" required placeholder="e.g. John Doe"
-                      class="form-input w-full px-4 py-3.5 rounded-xl text-sm">
+                      class="form-input w-full px-4 py-3 sm:py-3.5 rounded-xl text-sm">
                   </div>
                   <div>
                     <label class="block font-mono text-[11px] uppercase tracking-wider text-theme-muted mb-2">Email Address</label>
                     <input type="email" name="email" required placeholder="john@company.com"
-                      class="form-input w-full px-4 py-3.5 rounded-xl text-sm">
+                      class="form-input w-full px-4 py-3 sm:py-3.5 rounded-xl text-sm">
                   </div>
                 </div>
                 <div>
                   <label class="block font-mono text-[11px] uppercase tracking-wider text-theme-muted mb-2">Your Message</label>
                   <textarea name="message" rows="5" required placeholder="Let's talk about a project, internship, or full-time opportunity..."
-                    class="form-input w-full px-4 py-3.5 rounded-xl text-sm resize-none"></textarea>
+                    class="form-input w-full px-4 py-3 sm:py-3.5 rounded-xl text-sm resize-none"></textarea>
                 </div>
                 <button type="submit" id="submit-btn"
-                  class="btn-anim w-full py-4 px-6 rounded-xl bg-coral hover:bg-coralLight text-black font-display font-extrabold text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                  class="btn-anim w-full py-3.5 sm:py-4 px-6 rounded-xl bg-coral hover:bg-coralLight text-black font-display font-extrabold text-sm uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer">
                   <i class="fa-solid fa-paper-plane text-xs"></i>
                   <span>Send Message</span>
                 </button>
@@ -1256,8 +1324,8 @@
 
   </main>
 
-  <footer class="relative z-10 border-t border-theme glass-nav py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-theme-muted text-center sm:text-left">
+  <footer class="relative z-10 border-t border-theme glass-nav pt-7 safe-pb">
+    <div class="max-w-7xl 2xl:max-w-[1400px] mx-auto safe-px flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 font-mono text-[11px] sm:text-xs text-theme-muted text-center sm:text-left">
       <p>© <span id="year"></span> Abdullah Sami • All Rights Reserved</p>
       <p>Khulna, Bangladesh (GMT+6)</p>
     </div>
@@ -1295,6 +1363,25 @@
     }
 
     applyTheme(localStorage.getItem('portfolio-theme') || 'dark');
+
+    /* Mobile Navigation Drawer */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const btn = document.getElementById('menu-toggle');
+      const isOpen = menu.classList.toggle('open');
+      if (icon) icon.className = isOpen ? 'fa-solid fa-xmark text-sm text-coral' : 'fa-solid fa-bars text-xs';
+      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      const btn = document.getElementById('menu-toggle');
+      if (menu) menu.classList.remove('open');
+      if (icon) icon.className = 'fa-solid fa-bars text-xs';
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
 
     const yearElem = document.getElementById('year');
     if (yearElem) yearElem.textContent = new Date().getFullYear();
